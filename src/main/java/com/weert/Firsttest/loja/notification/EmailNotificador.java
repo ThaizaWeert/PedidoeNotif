@@ -10,7 +10,7 @@ public class EmailNotificador implements Notificador {
     public void notificar(String mensagem) {
         System.out.println("📩 Enviando e-mail:" + mensagem);
     }
-
+//
     public void notificar(Pedido pedido) {
         System.out.println("📩 E-mail: Pedido criado ->" + pedido.getDescricao());
     }

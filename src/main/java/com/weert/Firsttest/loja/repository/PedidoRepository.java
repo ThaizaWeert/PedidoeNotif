@@ -7,13 +7,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.List;
 
 @Repository
 public class PedidoRepository {
 
     private final Map<Integer, Pedido> pedidos = new HashMap<>();
     private int contador = 1;
-
+//Pedido é salvo e atualizado com id
     //POST --> CRIAR
     public Pedido salvar(Pedido pedido) {
         pedido.setId(contador++);
@@ -22,12 +23,12 @@ public class PedidoRepository {
     }
 
     //GET --> LISTAR
-    public List<Pedido> buscarPorId(int id) {
-        return Optional.ofNullable(pedidos.get(id));
+    public List<Pedido> buscarTodos() {
+        return new ArrayList<>(pedidos.values());
     }
 
     //GET --> BUSCAR POR ID
-    public Optional<Pedido> bucarPorId(int id) {
+    public Optional<Pedido> buscarPorId(int id) {
         return Optional.ofNullable(pedidos.get(id));
     }
 
